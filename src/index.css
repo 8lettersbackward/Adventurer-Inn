@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --animate-spin-slow: spin 15s linear infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+/* Base body style for RPG feel */
+body {
+  background-color: #030303;
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Hearthside Light Parchment Theme overrides */
+html.light, .light {
+  color-scheme: light;
+  background-color: #FAF5EA !important;
+}
+
+.light body {
+  background-color: #FAF5EA !important;
+  color: #2D251C !important;
+}
+
+/* Light mode support rules */
+.light {
+  color: #2D251C !important;
+
+  /* Turn dark gradients into solid parchment color bases or beautiful light gradients */
+  & .bg-gradient-to-r,
+  & .bg-gradient-to-b,
+  & .bg-gradient-to-br,
+  & .bg-gradient-to-tr {
+    background-image: none !important;
+  }
+
+  /* Reset all main background colors */
+  & .bg-\[\#030304\],
+  & .bg-zinc-950,
+  & .bg-zinc-950\/40,
+  & [class*="bg-[#030304]"],
+  & [class*="bg-zinc-950"],
+  & [class*="bg-[#030303]"] {
+    background-color: #FAF5EA !important;
+  }
+
+  /* Catch every custom block container using arbitrary brackets */
+  & [class*="bg-[#"] {
+    background-color: #FCF9F2 !important;
+    border-color: #E2D7BE !important;
+  }
+
+  /* Form controls, drawers & dynamic dropdown inset regions */
+  & [class*="bg-[#050506]"],
+  & [class*="bg-[#060607]"],
+  & [class*="bg-[#07070a]"],
+  & [class*="bg-[#121217]"],
+  & .bg-zinc-900\/60,
+  & .bg-zinc-900\/50,
+  & .bg-zinc-900\/40,
+  & [class*="bg-zinc-900"] {
+    background-color: #F3EBD9 !important;
+    border-color: #DECFA5 !important;
+    color: #2D251C !important;
+  }
+
+  /* General button styling overrides inside dark segments */
+  & [class*="bg-[#1e1333]"] {
+    background-color: #6E5336 !important;
+    color: #FAF5EA !important;
+    border-color: #584128 !important;
+    background-image: none !important;
+  }
+  
+  & [class*="bg-[#1e1333]"]:hover {
+    background-color: #584128 !important;
+    border-color: #43311E !important;
+  }
+
+  & .bg-zinc-950\/85,
+  & .bg-zinc-950\/95,
+  & [class*="bg-zinc-950/85"],
+  & [class*="bg-zinc-950/95"] {
+    background-color: rgba(250, 245, 234, 0.95) !important;
+    backdrop-filter: blur(12px) !important;
+  }
+
+  /* Specific color codes and tags */
+  & .bg-emerald-950\/20 {
+    background-color: #E8F5E9 !important;
+    color: #1B5E20 !important;
+  }
+
+  & .bg-purple-950\/20 {
+    background-color: #F3E5F5 !important;
+    color: #4A148C !important;
+  }
+
+  & .bg-amber-950\/20,
+  & .bg-amber-500\/10,
+  & .bg-amber-500\/5 {
+    background-color: #FDF4E3 !important;
+    border-color: #DECFA5 !important;
+  }
+
+  /* Sidebar and headers */
+  & aside,
+  & header {
+    background-color: #F1EAD7 !important;
+    border-color: #E2D7BE !important;
+    background-image: none !important;
+  }
+
+  /* Sidebar items navigation custom highlight overrides */
+  & aside nav button {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+  & aside nav button:hover {
+    background-color: #E2D7BE !important;
+    color: #2D251C !important;
+  }
+  & aside nav button[class*="bg-gradient"] {
+    background-color: #E2D7BE !important;
+    border-color: #C4B598 !important;
+    color: #2D251C !important;
+  }
+
+  /* Catch and safely override text classes */
+  & .text-zinc-100,
+  & .text-zinc-150,
+  & .text-zinc-200,
+  & .text-zinc-300,
+  & .text-zinc-400,
+  & .text-zinc-50,
+  & .text-white,
+  & .text-amber-100,
+  & .text-amber-100\/90 {
+    color: #2D251C !important;
+  }
+
+  & .text-zinc-500,
+  & .text-zinc-600,
+  & .text-zinc-650 {
+    color: #796D5F !important;
+  }
+
+  & .text-amber-200,
+  & .text-amber-300,
+  & .text-amber-400 {
+    color: #5C4328 !important;
+  }
+
+  & .text-amber-500 {
+    color: #79521E !important;
+  }
+
+  & .text-emerald-400,
+  & .text-emerald-350 {
+    color: #1B5E20 !important;
+  }
+
+  & .text-purple-450,
+  & .text-purple-400,
+  & .text-purple-350 {
+    color: #4A148C !important;
+  }
+
+  /* Borders overrides */
+  & .border-zinc-900,
+  & .border-zinc-805,
+  & .border-zinc-800,
+  & .border-zinc-700,
+  & .border-zinc-900\/80,
+  & .border-zinc-900\/60,
+  & .border-zinc-950,
+  & [class*="border-zinc-"] {
+    border-color: #E2D7BE !important;
+  }
+
+  & .border-amber-500\/10,
+  & .border-amber-500\/15,
+  & .border-amber-500\/20,
+  & .border-amber-500\/25,
+  & [class*="border-amber-500/"] {
+    border-color: #DECFA5 !important;
+  }
+
+  /* Input fields, options, panels */
+  & input,
+  & select,
+  & textarea {
+    background-color: #FCF9F2 !important;
+    border-color: #DECFA5 !important;
+    color: #2D251C !important;
+  }
+
+  & input::placeholder,
+  & textarea::placeholder {
+    color: #9C8F7E !important;
+  }
+
+  /* Specific widgets profile theme highlight adjustments */
+  & .text-amber-900 {
+    color: #5C4328 !important;
+  }
+
+  & ::-webkit-scrollbar-track {
+    background: #FAF5EA !important;
+  }
+  & ::-webkit-scrollbar-thumb {
+    background: #C4B598 !important;
+  }
+  & ::-webkit-scrollbar-thumb:hover {
+    background: #A09174 !important;
+  }
+
+
+}
+

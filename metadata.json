@@ -1,0 +1,6 @@
+{
+  "name": "Guild Haven",
+  "description": "An adventurer-themed lodging and chamber reservation engine for the Guild Haven Adventurer's Inn.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
